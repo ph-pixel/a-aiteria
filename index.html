@@ -55,9 +55,6 @@
       align-items:center;
     }
 
-    /* CARD RESPONSIVO:
-       No notebook fica confortável pra editar
-       No celular continua premium */
     .card{
       width:100%;
       max-width:430px;
@@ -196,6 +193,13 @@
       font-weight:500;
     }
 
+    .google-msg{
+      text-align:center;
+      font-size:12px;
+      opacity:.8;
+      margin-top:14px;
+    }
+
     @keyframes fadeUp{
       from{
         opacity:0;
@@ -207,7 +211,6 @@
       }
     }
 
-    /* CELULAR */
     @media (max-width:500px){
       body{
         padding:12px;
@@ -228,8 +231,6 @@
       }
     }
 
-    /* NOTEBOOK / PC:
-       continua funcionando normalmente pra desenvolvimento */
     @media (min-width:768px){
       .card{
         max-width:480px;
@@ -291,7 +292,7 @@
     <!-- OBS -->
     <div class="campo">
       <label for="obs">Observações</label>
-      <textarea id="obs" placeholder="Ex: com banana, sem açúcar..."></textarea>
+      <textarea id="obs" placeholder="Ex: quero açai com..."></textarea>
     </div>
 
     <!-- PAGAMENTO -->
@@ -311,10 +312,13 @@
         type="text"
         id="chavePix"
         class="pix-chave"
-        value="SUA-CHAVE-PIX-AQUI"
+        value="01308123310 "
         readonly
       >
       <p class="pix-copy">Copie a chave acima para realizar o pagamento</p>
+      <p class="pix-copy" style="margin-top:8px; color:#ffffff;">
+        ⚠️ Após pagar, envie o comprovante no WhatsApp para confirmar seu pedido.
+      </p>
     </div>
 
     <!-- TROCO -->
@@ -330,6 +334,10 @@
 
     <div class="erro" id="erroMsg"></div>
 
+    <p class="google-msg">
+      Recomendado abrir no Google Chrome para melhor experiência
+    </p>
+
   </div>
 </div>
 
@@ -337,7 +345,7 @@
 (function(){
   "use strict";
 
-  const numeroLoja = "558587628446"; // ALTERE PARA O NÚMERO DA LOJA
+  const numeroLoja = "558587628446";
 
   const campos = {
     nome: document.getElementById("nome"),
@@ -427,7 +435,9 @@
     if(pagamento === "pix"){
       detalhesPagamento =
 `Forma de pagamento: PIX
-Chave PIX: SUA-CHAVE-PIX-AQUI`;
+Chave PIX: 01308123310
+
+⚠️ Após realizar o pagamento, envie o comprovante nesta conversa para confirmação do pedido.`;
     } else {
       detalhesPagamento =
 `Forma de pagamento: Espécie
@@ -451,7 +461,7 @@ Obrigado!`;
 
     const url = `https://wa.me/${numeroLoja}?text=${encodeURIComponent(mensagem)}`;
 
-    window.location.href = url;
+    window.open(url, "_blank");
   }
 
   campos.quantidade.addEventListener("input", calcularTotal);
