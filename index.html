@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  >
+  <title>Cantinho do Açaí 🫐</title>
+  <link rel="shortcut icon" href="img/açai.jpeg" type="image/x-icon">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root{
+      --primary:#c77dff;
+      --primary-dark:#2b0040;
+      --card-bg:rgba(59,0,92,0.90);
+      --white:#ffffff;
+      --error:#ffb3c7;
+    }
+
+    html, body{
+      width:100%;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      color:var(--white);
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(43,0,64,0.88)),
+        url("img/fundo.jpeg") center/cover no-repeat fixed;
+    }
+
+    .container{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* CARD RESPONSIVO:
+       No notebook fica confortável pra editar
+       No celular continua premium */
+    .card{
+      width:100%;
+      max-width:430px;
+      background:var(--card-bg);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border-radius:24px;
+      padding:24px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.65);
+      border:1px solid rgba(255,255,255,0.08);
+      animation:fadeUp .7s ease;
+    }
+
+    .topo{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+
+    .topo img{
+      width:65px;
+      height:65px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,0.18);
+      flex-shrink:0;
+    }
+
+    .topo h1{
+      font-size:25px;
+      line-height:1.1;
+      font-weight:700;
+    }
+
+    .subtitulo{
+      text-align:center;
+      font-size:14px;
+      opacity:.95;
+      margin-bottom:18px;
+    }
+
+    .campo{
+      margin-bottom:14px;
+    }
+
+    label{
+      display:block;
+      font-size:14px;
+      font-weight:500;
+      margin-bottom:6px;
+    }
+
+    input, textarea, select{
+      width:100%;
+      border:none;
+      outline:none;
+      border-radius:14px;
+      padding:14px;
+      font-size:16px;
+      background:#ffffff;
+      color:#111;
+      appearance:none;
+    }
+
+    input::placeholder,
+    textarea::placeholder{
+      color:#666;
+    }
+
+    textarea{
+      resize:none;
+      min-height:84px;
+    }
+
+    .info-box{
+      display:none;
+      background:rgba(255,255,255,0.08);
+      border-radius:14px;
+      padding:12px;
+      margin-bottom:14px;
+    }
+
+    .pix-chave{
+      background:#f3e8ff !important;
+      color:#2b0040 !important;
+      font-weight:600;
+    }
+
+    .pix-copy{
+      text-align:center;
+      font-size:12px;
+      margin-top:4px;
+      opacity:.9;
+    }
+
+    .total-box{
+      background:rgba(255,255,255,0.08);
+      border-radius:14px;
+      padding:12px;
+      text-align:center;
+      font-size:15px;
+      font-weight:600;
+      margin-bottom:14px;
+    }
+
+    .btn{
+      width:100%;
+      border:none;
+      border-radius:30px;
+      padding:16px;
+      background:var(--primary);
+      color:#1a0029;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .btn:hover{
+      transform:scale(1.02);
+      box-shadow:0 0 20px rgba(199,125,255,0.35);
+    }
+
+    .btn:active{
+      transform:scale(.98);
+    }
+
+    .erro{
+      display:none;
+      margin-top:12px;
+      text-align:center;
+      font-size:13px;
+      color:var(--error);
+      font-weight:500;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(25px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* CELULAR */
+    @media (max-width:500px){
+      body{
+        padding:12px;
+      }
+
+      .card{
+        max-width:390px;
+        padding:22px;
+      }
+
+      .topo h1{
+        font-size:23px;
+      }
+
+      .topo img{
+        width:60px;
+        height:60px;
+      }
+    }
+
+    /* NOTEBOOK / PC:
+       continua funcionando normalmente pra desenvolvimento */
+    @media (min-width:768px){
+      .card{
+        max-width:480px;
+        padding:30px;
+      }
+
+      .topo h1{
+        font-size:28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <!-- TOPO -->
+    <div class="topo">
+      <img src="img/açai.jpeg" alt="Logo Cantinho do Açaí">
+      <h1>Cantinho<br>do Açaí 🫐</h1>
+    </div>
+
+    <p class="subtitulo">• Faça seu pedido de forma rápida e prática •</p>
+
+    <!-- NOME -->
+    <div class="campo">
+      <label for="nome">Seu nome</label>
+      <input type="text" id="nome" placeholder="Ex: Maria" autocomplete="name">
+    </div>
+
+    <!-- QUANTIDADE -->
+    <div class="campo">
+      <label for="quantidade">Quantidade de açaís</label>
+      <input type="number" id="quantidade" placeholder="Ex: 2" min="1">
+    </div>
+
+    <!-- VALOR -->
+    <div class="campo">
+      <label for="valor">Valor de cada açaí (R$)</label>
+      <input type="number" id="valor" placeholder="Ex: 20" min="1" step="0.01">
+    </div>
+
+    <!-- TOTAL -->
+    <div class="total-box">
+      Total do pedido: R$ <span id="total">0,00</span>
+    </div>
+
+    <!-- ENDEREÇO -->
+    <div class="campo">
+      <label for="endereco">Endereço / Localização</label>
+      <input
+        type="text"
+        id="endereco"
+        placeholder="Rua, bairro, referência"
+      >
+    </div>
+
+    <!-- OBS -->
+    <div class="campo">
+      <label for="obs">Observações</label>
+      <textarea id="obs" placeholder="Ex: com banana, sem açúcar..."></textarea>
+    </div>
+
+    <!-- PAGAMENTO -->
+    <div class="campo">
+      <label for="pagamento">Forma de pagamento</label>
+      <select id="pagamento">
+        <option value="">Selecione</option>
+        <option value="pix">PIX</option>
+        <option value="especie">Espécie</option>
+      </select>
+    </div>
+
+    <!-- PIX -->
+    <div id="pixBox" class="info-box">
+      <label for="chavePix">Chave PIX</label>
+      <input
+        type="text"
+        id="chavePix"
+        class="pix-chave"
+        value="SUA-CHAVE-PIX-AQUI"
+        readonly
+      >
+      <p class="pix-copy">Copie a chave acima para realizar o pagamento</p>
+    </div>
+
+    <!-- TROCO -->
+    <div id="trocoBox" class="info-box">
+      <label for="troco">Precisa de troco? Para quanto?</label>
+      <input type="text" id="troco" placeholder="Ex: Troco para 50">
+    </div>
+
+    <!-- BOTÃO -->
+    <button class="btn" id="enviarBtn" type="button">
+      Enviar pedido no WhatsApp
+    </button>
+
+    <div class="erro" id="erroMsg"></div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const numeroLoja = "558587628446"; // ALTERE PARA O NÚMERO DA LOJA
+
+  const campos = {
+    nome: document.getElementById("nome"),
+    quantidade: document.getElementById("quantidade"),
+    valor: document.getElementById("valor"),
+    endereco: document.getElementById("endereco"),
+    obs: document.getElementById("obs"),
+    pagamento: document.getElementById("pagamento"),
+    troco: document.getElementById("troco"),
+    total: document.getElementById("total"),
+    pixBox: document.getElementById("pixBox"),
+    trocoBox: document.getElementById("trocoBox"),
+    erro: document.getElementById("erroMsg"),
+    enviarBtn: document.getElementById("enviarBtn")
+  };
+
+  function mostrarErro(msg){
+    campos.erro.style.display = "block";
+    campos.erro.textContent = msg;
+  }
+
+  function limparErro(){
+    campos.erro.style.display = "none";
+    campos.erro.textContent = "";
+  }
+
+  function formatarMoeda(valor){
+    return Number(valor).toLocaleString("pt-BR", {
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    });
+  }
+
+  function calcularTotal(){
+    const quantidade = parseInt(campos.quantidade.value) || 0;
+    const valor = parseFloat(campos.valor.value) || 0;
+    const total = quantidade * valor;
+
+    campos.total.textContent = formatarMoeda(total);
+  }
+
+  function mostrarPagamento(){
+    const pagamento = campos.pagamento.value;
+
+    campos.pixBox.style.display = "none";
+    campos.trocoBox.style.display = "none";
+
+    if(pagamento === "pix"){
+      campos.pixBox.style.display = "block";
+    }
+
+    if(pagamento === "especie"){
+      campos.trocoBox.style.display = "block";
+    }
+  }
+
+  function validarFormulario(){
+    if(!campos.nome.value.trim()) return "Informe seu nome.";
+    if(!campos.quantidade.value || Number(campos.quantidade.value) < 1) return "Informe a quantidade.";
+    if(!campos.valor.value || Number(campos.valor.value) <= 0) return "Informe o valor.";
+    if(!campos.endereco.value.trim()) return "Informe o endereço.";
+    if(!campos.pagamento.value) return "Selecione a forma de pagamento.";
+    return "";
+  }
+
+  function enviarWhats(){
+    limparErro();
+
+    const erro = validarFormulario();
+
+    if(erro){
+      mostrarErro(erro);
+      return;
+    }
+
+    const nome = campos.nome.value.trim();
+    const quantidade = parseInt(campos.quantidade.value);
+    const valor = parseFloat(campos.valor.value);
+    const endereco = campos.endereco.value.trim();
+    const obs = campos.obs.value.trim();
+    const pagamento = campos.pagamento.value;
+    const troco = campos.troco.value.trim();
+    const total = quantidade * valor;
+
+    let detalhesPagamento = "";
+
+    if(pagamento === "pix"){
+      detalhesPagamento =
+`Forma de pagamento: PIX
+Chave PIX: SUA-CHAVE-PIX-AQUI`;
+    } else {
+      detalhesPagamento =
+`Forma de pagamento: Espécie
+Troco: ${troco || "Não precisa"}`;
+    }
+
+    const mensagem =
+`Olá! Quero fazer um pedido !
+
+Nome: ${nome}
+Quantidade: ${quantidade} açaí(s)
+Valor de cada: R$ ${formatarMoeda(valor)}
+Total do pedido: R$ ${formatarMoeda(total)}
+
+Endereço: ${endereco}
+Observações: ${obs || "Nenhuma"}
+
+${detalhesPagamento}
+
+Obrigado!`;
+
+    const url = `https://wa.me/${numeroLoja}?text=${encodeURIComponent(mensagem)}`;
+
+    window.location.href = url;
+  }
+
+  campos.quantidade.addEventListener("input", calcularTotal);
+  campos.valor.addEventListener("input", calcularTotal);
+  campos.pagamento.addEventListener("change", mostrarPagamento);
+  campos.enviarBtn.addEventListener("click", enviarWhats);
+
+  calcularTotal();
+})();
+</script>
+
+</body>
+</html>
